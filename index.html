@@ -8,404 +8,431 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
-        
+       
         :root {
-            --brand-primary: #6366f1; /* Indigo 600 */
-            --brand-secondary: #a855f7; /* Purple 500 */
+            --brand-primary: #6366f1;
+            --brand-secondary: #a855f7;
+            --bg-dark: #020617;
         }
 
-        body { 
-            font-family: 'Noto Sans KR', sans-serif; 
-            scroll-behavior: smooth; 
-            letter-spacing: 0.08em; /* 극대화된 자간 */
-            line-height: 1.9;
-            color: #1e293b;
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            scroll-behavior: smooth;
+            letter-spacing: -0.03em;
+            line-height: 1.8;
+            background-color: var(--bg-dark);
+            color: #f1f5f9;
         }
 
-        /* 헤드라인 및 강조 텍스트 자간 조정 */
-        h1, h2, h3, h4, h5, .font-black { 
-            letter-spacing: 0.12em !important; 
-            line-height: 1.4;
+
+        h1, h2, h3, h4, h5, .font-black {
+            letter-spacing: -0.05em !important;
+            line-height: 1.2;
         }
 
-        .gradient-bg { 
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); 
+
+        .gradient-text {
+            background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
+
 
         .section-padding { padding-top: 120px; padding-bottom: 120px; }
 
+
         @media (max-width: 768px) {
-            .section-padding { padding-top: 70px; padding-bottom: 70px; }
+            .section-padding { padding-top: 80px; padding-bottom: 80px; }
             .floating-btn-pc { display: none; }
             .floating-btn-mo { display: flex; }
         }
 
-        .card-hover:hover { 
-            transform: translateY(-10px); 
-            box-shadow: 0 30px 60px -12px rgba(99, 102, 241, 0.2);
-            transition: all 0.5s ease; 
+
+        /* 프리미엄 훅 카드 스타일 */
+        .premium-hook-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .premium-hook-card:hover {
+            border-color: rgba(99, 102, 241, 0.6);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.1);
+        }
+        .premium-hook-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: linear-gradient(to bottom, #6366f1, #a855f7);
         }
 
-        /* 표 중앙 정렬 및 가독성 */
-        table { width: 100%; text-align: center; border-spacing: 0; }
-        th, td { padding: 2rem 1rem; vertical-align: middle; }
 
+        /* 테이블 최적화 (스크롤 제거) */
+        .table-wrapper {
+            width: 100%;
+            overflow: hidden;
+        }
+        table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+        th, td { padding: 1.5rem 0.5rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); }
+       
         .floating-btn-pc { position: fixed; bottom: 30px; right: 30px; z-index: 1000; }
         .floating-btn-mo { position: fixed; bottom: 0; left: 0; width: 100%; z-index: 1000; display: none; }
 
-        details > summary { list-style: none; cursor: pointer; }
-        details > summary::-webkit-details-marker { display: none; }
 
-        .text-balance { text-wrap: balance; }
-        .tracking-ultra { letter-spacing: 0.15em; }
+        .feature-icon {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
     </style>
 </head>
-<body class="bg-slate-50">
+<body class="selection:bg-indigo-500 selection:text-white">
 
-    <!-- Navigation -->
-    <nav class="sticky top-0 bg-white/90 backdrop-blur-xl shadow-sm z-50">
-        <div class="container mx-auto px-6 py-5 flex justify-between items-center">
-            <div class="text-2xl font-black text-indigo-600 tracking-[0.2em]">TAMBLE</div>
-            <div class="hidden lg:flex space-x-10 font-bold text-slate-500 text-xs uppercase">
-                <a href="#features" class="hover:text-indigo-600 transition">제공내역</a>
-                <a href="#target" class="hover:text-indigo-600 transition">추천대상</a>
-                <a href="#comparison" class="hover:text-indigo-600 transition">비교분석</a>
-                <a href="#pricing" class="hover:text-indigo-600 transition">플랜안내</a>
-                <a href="#faq" class="hover:text-indigo-600 transition">FAQ</a>
+
+    <!-- Nav -->
+    <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-xl border-b border-white/5">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-black text-indigo-500 tracking-tighter">TAMBLE</div>
+            <div class="hidden lg:flex space-x-10 font-bold text-slate-400 text-xs uppercase">
+                <a href="#hook" class="hover:text-indigo-400 transition">제작의 진실</a>
+                <a href="#features" class="hover:text-indigo-400 transition">제공내역</a>
+                <a href="#comparison" class="hover:text-indigo-400 transition">비교분석</a>
+                <a href="#pricing" class="hover:text-indigo-400 transition">요금제</a>
             </div>
-            <a href="#contact" class="bg-indigo-600 text-white px-8 py-3 rounded-full font-black hover:bg-indigo-700 transition shadow-lg shadow-indigo-100 text-sm">문의하기</a>
+            <a href="#contact" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-2.5 rounded-xl font-bold transition shadow-lg shadow-indigo-900/40 text-sm">문의하기</a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="gradient-bg text-white section-padding relative overflow-hidden">
+
+    <!-- Hero -->
+    <header class="relative section-padding overflow-hidden">
+        <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[100%] bg-indigo-600/10 blur-[150px] -z-10"></div>
         <div class="container mx-auto px-6 text-center relative z-10">
-            <h2 class="text-sm md:text-base font-bold mb-8 text-indigo-100 tracking-[0.3em] uppercase opacity-90">단순한 장식품이 아닌, 비즈니스 자산을 만듭니다.</h2>
-            <h1 class="text-4xl md:text-7xl font-black mb-10 leading-tight">한눈에 보는<br>탬블 홈페이지</h1>
-            <p class="text-lg md:text-xl mb-14 max-w-3xl mx-auto text-indigo-50 leading-loose opacity-90 tracking-widest text-balance">
-                SEO와 GEO가 완벽하게 세팅된 홈페이지,<br class="hidden md:block"> 
+            <h2 class="text-xs md:text-sm font-black mb-8 text-indigo-400 tracking-[0.4em] uppercase opacity-90">당신의 비즈니스를 완성할 유일한 자산</h2>
+            <h1 class="text-5xl md:text-8xl font-black mb-10 leading-tight">한눈에 보는<br><span class="gradient-text">탬블 홈페이지</span></h1>
+            <p class="text-lg md:text-2xl text-slate-400 max-w-3xl mx-auto leading-relaxed mb-16 font-light">
+                SEO와 GEO가 완벽하게 세팅된 홈페이지,<br class="hidden md:block">
                 이제 합리적인 가격으로 비즈니스의 격을 높이세요.
             </p>
-            <div class="flex flex-col md:flex-row justify-center items-center space-y-5 md:space-y-0 md:space-x-6">
-                <a href="#features" class="bg-white text-indigo-600 px-12 py-5 rounded-2xl font-black text-lg hover:bg-indigo-50 transition shadow-2xl">기본 제공내역 확인</a>
-                <a href="#contact" class="border-2 border-white/40 text-white px-12 py-5 rounded-2xl font-black text-lg hover:bg-white hover:text-indigo-700 transition">상담 신청하기</a>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <a href="#hook" class="bg-indigo-600 hover:bg-indigo-700 text-white px-12 py-5 rounded-2xl font-black text-lg transition shadow-2xl">홈페이지 제작의 진실 확인</a>
+                <a href="#contact" class="bg-white/5 hover:bg-white/10 text-white border border-white/10 px-12 py-5 rounded-2xl font-black text-lg transition">상담 신청하기</a>
             </div>
         </div>
     </header>
 
-    <!-- Basic Features Grid (8 Items Fully Restored) -->
+
+    <!-- Hook FAQ Sections (Re-designed for Premium Impact) -->
+    <section id="hook" class="section-padding bg-slate-900/40">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center mb-24">
+                <h3 class="text-4xl md:text-6xl font-black mb-8">홈페이지, <br class="md:hidden">만들기만 하면 될까요?</h3>
+                <p class="text-indigo-400 font-bold uppercase tracking-widest text-sm">비즈니스의 본질을 꿰뚫는 탬블의 직설적인 답변 (Part 1)</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="premium-hook-card p-12 rounded-[3.5rem]">
+                    <span class="text-indigo-400 font-black text-sm mb-6 block uppercase tracking-widest">Question. 01</span>
+                    <h4 class="text-2xl font-black mb-6 text-white leading-tight">왜 이 많은 걸 이 가격에 다 해드릴까요?</h4>
+                    <p class="text-slate-400 text-lg leading-loose font-light">
+                        "홈페이지의 본질은 비즈니스입니다. 저희가 제공하는 6가지 필수 세팅 중 하나라도 없으면 그것은 홈페이지가 아니라 <strong>'장식품'</strong>이라고 단언코 말씀 드릴 수 있습니다. 이 6개는 기본 중 기본입니다."
+                    </p>
+                </div>
+                <div class="premium-hook-card p-12 rounded-[3.5rem]">
+                    <span class="text-indigo-400 font-black text-sm mb-6 block uppercase tracking-widest">Question. 02</span>
+                    <h4 class="text-2xl font-black mb-6 text-white leading-tight">SEO 하면 무조건 상위 노출 되나요?</h4>
+                    <p class="text-slate-400 text-lg leading-loose font-light">
+                        "상위 노출은 경쟁도/콘텐츠/운영에 따라 달라 보장할 수 없으나, 검색/색인/구조 세팅이라는 <strong>‘출발선’</strong>을 제대로 만들어 드리는 것을 약속합니다."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section-padding bg-slate-950">
+        <div class="container mx-auto px-6 max-w-6xl text-right">
+            <div class="text-center mb-24">
+                <h3 class="text-4xl md:text-6xl font-black mb-8 text-white">더 이상의 눈속임은 <br class="md:hidden">그만하십시오.</h3>
+                <p class="text-indigo-400 font-bold uppercase tracking-widest text-sm">비즈니스의 본질을 꿰뚫는 탬블의 직설적인 답변 (Part 2)</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="premium-hook-card p-12 rounded-[3.5rem] text-left">
+                    <span class="text-indigo-400 font-black text-sm mb-6 block uppercase tracking-widest">Question. 03</span>
+                    <h4 class="text-2xl font-black mb-6 text-white leading-tight">추가 비용, 얼마나 더 들까요?</h4>
+                    <p class="text-slate-400 text-lg leading-loose font-light">
+                        "카페24 초기 설치비 1.1만, 도메인 약 1.6만, 월 서버비 1,500원. 이것이 실비의 전부입니다. 방문자가 폭증하여 서버 증설이 필요한 시점까지 추가 비용 걱정 없이 운영하십시오."
+                    </p>
+                </div>
+                <div class="premium-hook-card p-12 rounded-[3.5rem] text-left">
+                    <span class="text-indigo-400 font-black text-sm mb-6 block uppercase tracking-widest">Question. 04</span>
+                    <h4 class="text-2xl font-black mb-6 text-white leading-tight">망가지면 어떡하죠? 유지보수는?</h4>
+                    <p class="text-slate-400 text-lg leading-loose font-light">
+                        "3개월간 초기 상태 복구는 <strong>무료</strong>입니다. 이후에는 1회당 5만원의 합리적인 비용으로 복구해 드립니다. 직접 건드리다 망가져도 괜찮습니다. 탬블이 책임집니다."
+                    </p>
+                </div>
+            </div>
+            <div class="mt-20 text-center">
+                <p class="text-slate-500 text-sm font-bold tracking-widest">콘텐츠 제공 지연 시 일정 변동 가능 / 수정 범위 및 횟수는 크몽 옵션 기준을 준수합니다.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Basic Features Grid -->
     <section id="features" class="section-padding container mx-auto px-6">
         <div class="text-center mb-24">
-            <h3 class="text-3xl md:text-5xl font-black mb-6 tracking-widest">기본 제공내역</h3>
-            <p class="text-slate-400 font-bold tracking-[0.2em] text-xs uppercase">플랜에 상관없이 동일하게 제공합니다</p>
+            <h3 class="text-3xl md:text-5xl font-black mb-6 tracking-tighter">기본 제공내역</h3>
+            <p class="text-slate-500 font-bold uppercase tracking-[0.3em] text-xs">플랜에 상관없이 동일하게 제공합니다</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-slate-100 card-hover flex flex-col items-center text-center">
-                <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-8 text-3xl"><i class="fas fa-layer-group"></i></div>
-                <h4 class="text-lg font-black mb-4">1. 5개 페이지 제공</h4>
-                <p class="text-slate-500 text-sm tracking-widest">HOME / ABOUT / SERVICE / BLOG / CONTACT</p>
+            <!-- Feature Card -->
+            <div class="bg-slate-900/40 p-10 rounded-[3rem] border border-white/5 hover:border-indigo-500/40 transition-all text-center group">
+                <div class="feature-icon w-16 h-16 text-indigo-400 rounded-3xl flex items-center justify-center mx-auto mb-8 text-3xl transition-transform group-hover:scale-110"><i class="fas fa-layer-group"></i></div>
+                <h4 class="text-lg font-black mb-4 text-white">5개 페이지 제공</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">HOME, ABOUT, SERVICE, BLOG, CONTACT 구성 완비</p>
             </div>
-            <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-slate-100 card-hover flex flex-col items-center text-center">
-                <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-8 text-3xl"><i class="fas fa-comment-dots"></i></div>
-                <h4 class="text-lg font-black mb-4">2. 문의 버튼 및 폼</h4>
-                <p class="text-slate-500 text-sm tracking-widest leading-relaxed">PC/MO 스크롤 최적화 버튼 및 구글스프레드시트 연동</p>
+            <div class="bg-slate-900/40 p-10 rounded-[3rem] border border-white/5 hover:border-indigo-500/40 transition-all text-center group">
+                <div class="feature-icon w-16 h-16 text-indigo-400 rounded-3xl flex items-center justify-center mx-auto mb-8 text-3xl transition-transform group-hover:scale-110"><i class="fas fa-comment-dots"></i></div>
+                <h4 class="text-lg font-black mb-4 text-white">문의 버튼 및 폼</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">PC/MO 최적화 버튼 및 구글스프레드시트 연동</p>
             </div>
-            <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-slate-100 card-hover flex flex-col items-center text-center">
-                <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-8 text-3xl"><i class="fas fa-gem"></i></div>
-                <h4 class="text-lg font-black mb-4">3. 유료 소스 활용</h4>
-                <p class="text-slate-500 text-sm tracking-widest leading-relaxed">해외 고급 유료 이미지 및 20만원 상당 프리미엄 테마 포함</p>
+            <div class="bg-slate-900/40 p-10 rounded-[3rem] border border-white/5 hover:border-indigo-500/40 transition-all text-center group">
+                <div class="feature-icon w-16 h-16 text-indigo-400 rounded-3xl flex items-center justify-center mx-auto mb-8 text-3xl transition-transform group-hover:scale-110"><i class="fas fa-gem"></i></div>
+                <h4 class="text-lg font-black mb-4 text-white">유료 소스 활용</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">해외 고급 이미지 및 20만원 상당 프리미엄 테마</p>
             </div>
-            <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-slate-100 card-hover flex flex-col items-center text-center">
-                <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-8 text-3xl"><i class="fas fa-mobile-alt"></i></div>
-                <h4 class="text-lg font-black mb-4">4. 모바일 반응형</h4>
-                <p class="text-slate-500 text-sm tracking-widest leading-relaxed">PC / 태블릿 / 모바일 모든 기기 최적화 지원 (기본)</p>
+            <div class="bg-slate-900/40 p-10 rounded-[3rem] border border-white/5 hover:border-indigo-500/40 transition-all text-center group">
+                <div class="feature-icon w-16 h-16 text-indigo-400 rounded-3xl flex items-center justify-center mx-auto mb-8 text-3xl transition-transform group-hover:scale-110"><i class="fas fa-mobile-alt"></i></div>
+                <h4 class="text-lg font-black mb-4 text-white">모바일 반응형</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">PC / 태블릿 / 모바일 모든 기기 최적화 지원</p>
             </div>
-            <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-slate-100 card-hover flex flex-col items-center text-center">
-                <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-8 text-3xl"><i class="fas fa-search-plus"></i></div>
-                <h4 class="text-lg font-black mb-4">5. 5대 플랫폼 색인</h4>
-                <p class="text-slate-500 text-sm tracking-widest leading-relaxed">GOOGLE / NAVER / DAUM / BING / ZUM 사이트맵 제출</p>
+            <div class="bg-slate-900/40 p-10 rounded-[3rem] border border-white/5 hover:border-indigo-500/40 transition-all text-center group">
+                <div class="feature-icon w-16 h-16 text-indigo-400 rounded-3xl flex items-center justify-center mx-auto mb-8 text-3xl transition-transform group-hover:scale-110"><i class="fas fa-search"></i></div>
+                <h4 class="text-lg font-black mb-4 text-white">5대 플랫폼 색인</h4>
+                <p class="text-slate-500 text-xs leading-relaxed">GOOGLE / NAVER / DAUM / BING / ZUM 제출</p>
             </div>
-            <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-slate-100 card-hover flex flex-col items-center text-center">
-                <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-8 text-3xl"><i class="fas fa-chart-line"></i></div>
-                <h4 class="text-lg font-black mb-4">6. 구글 애널리틱스</h4>
-                <p class="text-slate-500 text-sm tracking-widest leading-relaxed">방문자 데이터 분석을 위한 GA4 연동 기본 지원</p>
+            <div class="bg-slate-900/40 p-10 rounded-[3rem] border border-white/5 hover:border-indigo-500/40 transition-all text-center group">
+                <div class="feature-icon w-16 h-16 text-indigo-400 rounded-3xl flex items-center justify-center mx-auto mb-8 text-3xl transition-transform group-hover:scale-110"><i class="fas fa-chart-line"></i></div>
+                <h4 class="text-lg font-black mb-4 text-white">GA4 연동</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">구글 애널리틱스 연동으로 방문자 분석 지원</p>
             </div>
-            <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-slate-100 card-hover flex flex-col items-center text-center">
-                <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-8 text-3xl"><i class="fas fa-book-open"></i></div>
-                <h4 class="text-lg font-black mb-4">7. 이용 가이드라인</h4>
-                <p class="text-slate-500 text-sm tracking-widest leading-relaxed">이미지/영상/카피 수정 및 사이트 SEO 최적화 방법 제공</p>
+            <div class="bg-slate-900/40 p-10 rounded-[3rem] border border-white/5 hover:border-indigo-500/40 transition-all text-center group">
+                <div class="feature-icon w-16 h-16 text-indigo-400 rounded-3xl flex items-center justify-center mx-auto mb-8 text-3xl transition-transform group-hover:scale-110"><i class="fas fa-book-open"></i></div>
+                <h4 class="text-lg font-black mb-4 text-white">이용 가이드라인</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">이미지, 영상, SEO 최적화 노하우 가이드 제공</p>
             </div>
-            <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-slate-100 card-hover flex flex-col items-center text-center">
-                <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-8 text-3xl"><i class="fas fa-gift"></i></div>
-                <h4 class="text-lg font-black mb-4">8. 추가 요청 시 무료</h4>
-                <p class="text-slate-500 text-sm tracking-widest leading-relaxed">유튜브 섹션, SNS 버튼, 구글 지도 연동 무료 지원</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Target Audience (Restored) -->
-    <section id="target" class="bg-indigo-900 text-white section-padding">
-        <div class="container mx-auto px-6">
-            <h3 class="text-3xl md:text-5xl font-black mb-20 text-center tracking-widest">어떤 분들에게 탬블이 필요할까요?</h3>
-            <div class="max-w-4xl mx-auto space-y-6">
-                <div class="flex items-center bg-white/5 p-10 rounded-[2.5rem] border border-white/10 hover:bg-white/10 transition">
-                    <i class="fas fa-check-circle text-indigo-400 text-2xl mr-8"></i>
-                    <p class="text-lg font-medium tracking-widest">경쟁사의 몇 백만원짜리 홈페이지가 부러웠던 분</p>
-                </div>
-                <div class="flex items-center bg-white/5 p-10 rounded-[2.5rem] border border-white/10 hover:bg-white/10 transition">
-                    <i class="fas fa-check-circle text-indigo-400 text-2xl mr-8"></i>
-                    <p class="text-lg font-medium tracking-widest">광고비 쓰기 전에 검색 기반 유입부터 만들고 싶은 분</p>
-                </div>
-                <div class="flex items-center bg-white/5 p-10 rounded-[2.5rem] border border-white/10 hover:bg-white/10 transition">
-                    <i class="fas fa-check-circle text-indigo-400 text-2xl mr-8"></i>
-                    <p class="text-lg font-medium tracking-widest">소개용이 아니라 문의/예약이 들어오는 구조가 필요한 분</p>
-                </div>
-                <div class="flex items-center bg-white/5 p-10 rounded-[2.5rem] border border-white/10 hover:bg-white/10 transition">
-                    <i class="fas fa-check-circle text-indigo-400 text-2xl mr-8"></i>
-                    <p class="text-lg font-medium tracking-widest">대표/직원이 직접 문구·사진을 수정하며 운영하고 싶은 분</p>
-                </div>
-                <div class="flex items-center bg-white/5 p-10 rounded-[2.5rem] border border-white/10 hover:bg-white/10 transition">
-                    <i class="fas fa-check-circle text-indigo-400 text-2xl mr-8"></i>
-                    <p class="text-lg font-medium tracking-widest">블로그/콘텐츠를 쌓아 장기 노출(검색 자산)을 키우고 싶은 분</p>
-                </div>
+            <div class="bg-slate-900/40 p-10 rounded-[3rem] border border-white/5 hover:border-indigo-500/40 transition-all text-center group">
+                <div class="feature-icon w-16 h-16 text-indigo-400 rounded-3xl flex items-center justify-center mx-auto mb-8 text-3xl transition-transform group-hover:scale-110"><i class="fas fa-plus-circle"></i></div>
+                <h4 class="text-lg font-black mb-4 text-white">추가 무료 지원</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">유튜브 섹션, SNS 버튼, 구글 지도 연동 지원</p>
             </div>
         </div>
     </section>
 
-    <!-- Comparison Table (Centered & Fully Detailed) -->
-    <section id="comparison" class="section-padding container mx-auto px-6">
-        <div class="text-center mb-24">
-            <h3 class="text-3xl md:text-5xl font-black mb-6 tracking-widest">바이브코딩 vs 아임웹 vs 탬블</h3>
-            <p class="text-slate-400 font-bold tracking-[0.2em] text-xs uppercase text-balance">운영하면서 계속 키울 수 있는 검색 자산으로 만들어드립니다</p>
-        </div>
-        <div class="overflow-x-auto rounded-[3.5rem] shadow-2xl shadow-indigo-100 border border-white">
-            <table class="w-full bg-white min-w-[1000px]">
-                <thead class="bg-slate-50/80">
-                    <tr class="text-slate-800 border-b border-slate-100">
-                        <th class="p-10 font-black tracking-widest">비교 항목</th>
-                        <th class="p-10 font-bold text-slate-400 tracking-widest">바이브코딩</th>
-                        <th class="p-10 font-bold text-slate-400 tracking-widest">아임웹 개발</th>
-                        <th class="p-10 font-black text-indigo-600 bg-indigo-50/50 tracking-[0.15em]">탬블 홈페이지</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-50 font-medium">
-                    <tr>
-                        <td class="font-black text-slate-700">유지보수 및 수정</td>
-                        <td class="text-slate-400 text-sm">간단 수정도 개발자/AI 의존</td>
-                        <td class="text-slate-400 text-sm">플랫폼 종속적</td>
-                        <td class="text-indigo-700 font-black bg-indigo-50/20">유지보수 매우 쉬움<br>(직접 수정/추가 가능)</td>
-                    </tr>
-                    <tr>
-                        <td class="font-black text-slate-700">SEO 작업</td>
-                        <td class="text-slate-400 text-sm">별도 개발 항목 (추가비용)</td>
-                        <td class="text-slate-400 text-sm">세부 컨트롤 어려움</td>
-                        <td class="text-indigo-700 font-black bg-indigo-50/20">SEO 기본 세팅 표준화<br>(추가비용 X)</td>
-                    </tr>
-                    <tr>
-                        <td class="font-black text-slate-700">운영 확장성</td>
-                        <td class="text-slate-400 text-sm">운영 확장이 복잡하거나 불가능</td>
-                        <td class="text-slate-400 text-sm">외부 연동 커스터마이징 제약</td>
-                        <td class="text-indigo-700 font-black bg-indigo-50/20">자동화 및 외부 연동<br>커스터마이징 매우 유리</td>
-                    </tr>
-                    <tr>
-                        <td class="font-black text-slate-700">자유도</td>
-                        <td class="text-slate-400 text-sm">제작자에 따른 품질 편차</td>
-                        <td class="text-slate-400 text-sm">플랫폼 종속도 높음</td>
-                        <td class="text-indigo-700 font-black bg-indigo-50/20 text-lg">플랫폼 종속 거의 없음<br>(개인 자유도 최상)</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
 
-    <!-- Pricing & FAQ (Including Detailed FAQ Content) -->
-    <section id="pricing" class="section-padding bg-slate-100/50">
+    <!-- Comparison (Scroll Removed) -->
+    <section id="comparison" class="section-padding bg-slate-900/30">
         <div class="container mx-auto px-6">
             <div class="text-center mb-24">
-                <h3 class="text-3xl md:text-5xl font-black mb-6 tracking-widest">서비스 플랜 안내</h3>
-                <p class="text-slate-400 font-bold tracking-[0.2em] text-xs uppercase">플랜별 제공 레퍼런스 확인 필수</p>
+                <h3 class="text-3xl md:text-5xl font-black mb-6 tracking-tighter">압도적 우위 비교분석</h3>
+                <p class="text-slate-400 font-bold uppercase tracking-widest text-xs">한 번 만들고 끝나는 홈페이지가 아닌 지속 가능한 검색 자산</p>
+            </div>
+            <div class="table-wrapper rounded-[2.5rem] border border-white/10 shadow-2xl bg-slate-950">
+                <table>
+                    <thead class="bg-slate-900">
+                        <tr class="text-slate-200">
+                            <th class="font-black text-sm md:text-xl py-8">비교 항목</th>
+                            <th class="font-bold text-slate-500 text-xs md:text-lg py-8">바이브코딩</th>
+                            <th class="font-bold text-slate-500 text-xs md:text-lg py-8">아임웹 개발</th>
+                            <th class="font-black text-indigo-400 bg-indigo-900/20 text-sm md:text-xl py-8 tracking-tighter">탬블 홈페이지</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-400 font-medium text-[11px] md:text-base">
+                        <tr>
+                            <td class="font-black text-slate-200 py-10">유지보수</td>
+                            <td>개발자/AI 의존</td>
+                            <td>플랫폼 종속</td>
+                            <td class="text-indigo-400 font-black bg-indigo-900/10 py-10">매우 쉬움 (직접 수정)</td>
+                        </tr>
+                        <tr>
+                            <td class="font-black text-slate-200 py-10">SEO 작업</td>
+                            <td>지속 비용 발생</td>
+                            <td>세부 컨트롤 제약</td>
+                            <td class="text-indigo-400 font-black bg-indigo-900/10 py-10">표준화 세팅 (비용X)</td>
+                        </tr>
+                        <tr>
+                            <td class="font-black text-slate-200 py-10">확장성</td>
+                            <td>복잡하고 어려움</td>
+                            <td>외부 연동 한계</td>
+                            <td class="text-indigo-400 font-black bg-indigo-900/10 py-10">자동화 연동 최적화</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Pricing -->
+    <section id="pricing" class="section-padding">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-24">
+                <h3 class="text-3xl md:text-5xl font-black mb-6 tracking-tighter text-white">비즈니스 맞춤 플랜</h3>
+                <p class="text-slate-500 font-bold uppercase tracking-widest text-xs">본 홈페이지의 본질은 비즈니스입니다</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-7xl mx-auto mb-20">
-                <!-- Standard -->
-                <div class="bg-white p-12 rounded-[3.5rem] shadow-sm border border-slate-200 flex flex-col items-center">
-                    <h4 class="text-2xl font-black mb-4">STANDARD</h4>
-                    <ul class="space-y-6 mb-12 text-sm text-slate-500 w-full text-center tracking-widest">
-                        <li>HOME 동적 기능 없음</li>
-                        <li>유료 이미지만 제공</li>
-                        <li class="opacity-30">카피라이팅 제공 X (고객 필수)</li>
+                <div class="bg-slate-900 p-12 rounded-[3.5rem] border border-white/5 flex flex-col items-center">
+                    <h4 class="text-2xl font-black mb-10 text-white tracking-tighter uppercase">Standard</h4>
+                    <ul class="space-y-6 mb-12 text-slate-400 text-sm flex-grow text-center font-medium">
+                        <li>• HOME 동적 기능 없음</li>
+                        <li>• 유료 이미지만 제공</li>
+                        <li class="opacity-20 line-through">• 카피라이팅 미포함</li>
                     </ul>
-                    <button class="mt-auto w-full py-5 border-2 border-indigo-600 text-indigo-600 rounded-3xl font-black hover:bg-indigo-600 hover:text-white transition">선택하기</button>
+                    <button class="w-full py-5 border-2 border-indigo-700 text-indigo-400 rounded-3xl font-black hover:bg-indigo-700 hover:text-white transition uppercase text-sm">Get Started</button>
                 </div>
-                <!-- Deluxe -->
-                <div class="bg-white p-12 rounded-[3.5rem] shadow-2xl border-4 border-indigo-500 transform md:scale-105 z-10 flex flex-col items-center">
-                    <h4 class="text-2xl font-black mb-4 text-indigo-600">DELUXE</h4>
-                    <ul class="space-y-6 mb-12 text-sm text-slate-700 w-full text-center tracking-widest font-bold">
-                        <li>HOME 동적 기능 포함</li>
-                        <li>유료 이미지 & 영상 모두 제공</li>
-                        <li class="opacity-30">카피라이팅 제공 X (고객 필수)</li>
+                <div class="bg-slate-900 p-12 rounded-[3.5rem] border-4 border-indigo-600 relative flex flex-col items-center transform md:scale-105 z-10 shadow-2xl">
+                    <h4 class="text-2xl font-black mb-10 text-indigo-400 tracking-tighter uppercase">Deluxe</h4>
+                    <ul class="space-y-6 mb-12 text-slate-200 text-sm flex-grow font-bold text-center">
+                        <li>• HOME 동적 기능 포함</li>
+                        <li>• 유료 이미지 & 영상 제공</li>
+                        <li class="opacity-20 line-through">• 카피라이팅 미포함</li>
                     </ul>
-                    <button class="mt-auto w-full py-5 bg-indigo-600 text-white rounded-3xl font-black hover:bg-indigo-700 transition shadow-xl">선택하기</button>
+                    <button class="w-full py-5 bg-indigo-600 text-white rounded-3xl font-black hover:bg-indigo-500 transition shadow-xl uppercase text-sm">Most Popular</button>
                 </div>
-                <!-- Premium -->
-                <div class="bg-white p-12 rounded-[3.5rem] shadow-sm border border-slate-200 flex flex-col items-center">
-                    <h4 class="text-2xl font-black mb-4">PREMIUM</h4>
-                    <ul class="space-y-6 mb-12 text-sm text-slate-500 w-full text-center tracking-widest">
-                        <li>HOME 동적 기능 포함</li>
-                        <li>이미지 & 영상 모두 제공</li>
-                        <li class="text-indigo-600 font-black">카피라이팅 제공 O</li>
-                        <li class="text-indigo-600 font-black">3개월치 Blog 주제 기획</li>
+                <div class="bg-slate-900 p-12 rounded-[3.5rem] border border-white/5 flex flex-col items-center">
+                    <h4 class="text-2xl font-black mb-10 text-white tracking-tighter uppercase">Premium</h4>
+                    <ul class="space-y-6 mb-12 text-slate-400 text-sm flex-grow text-center font-medium">
+                        <li>• HOME 동적 기능 포함</li>
+                        <li>• 유료 이미지 & 영상 제공</li>
+                        <li class="text-indigo-400 font-black">• 카피라이팅 완전 제공</li>
+                        <li class="text-indigo-400 font-black">• 3개월치 Blog 주제 기획</li>
                     </ul>
-                    <button class="mt-auto w-full py-5 border-2 border-indigo-600 text-indigo-600 rounded-3xl font-black hover:bg-indigo-600 hover:text-white transition">선택하기</button>
+                    <button class="w-full py-5 border-2 border-indigo-700 text-indigo-400 rounded-3xl font-black hover:bg-indigo-700 hover:text-white transition uppercase text-sm">Premium Plan</button>
                 </div>
             </div>
-
-            <!-- Extra Products -->
-            <div class="max-w-4xl mx-auto bg-indigo-50 p-12 rounded-[3rem] border border-indigo-100 text-center mb-32">
-                <h5 class="text-xl font-black mb-8 tracking-widest text-indigo-900">추가 상품 (본 홈페이지 구매자 한정)</h5>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-                    <div class="bg-white p-8 rounded-2xl flex justify-between items-center shadow-sm">
-                        <span class="font-bold tracking-widest">3개월 Blog 주제 기획</span>
-                        <span class="font-black text-indigo-600">40만원</span>
+           
+            <!-- Extra Items -->
+            <div class="max-w-4xl mx-auto bg-indigo-950/20 p-12 rounded-[3.5rem] border border-indigo-500/20 text-center">
+                <h5 class="text-xl font-black mb-10 tracking-widest text-indigo-400 uppercase text-sm">Additional Services</h5>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                    <div class="bg-slate-900 p-8 rounded-[2rem] flex justify-between items-center border border-white/5">
+                        <span class="font-bold text-slate-300">3개월 Blog 주제 기획</span>
+                        <span class="font-black text-indigo-500">40만원</span>
                     </div>
-                    <div class="bg-white p-8 rounded-2xl flex justify-between items-center shadow-sm">
-                        <span class="font-bold tracking-widest">블로그 원고 (20건)</span>
-                        <span class="font-black text-indigo-600">40만원</span>
+                    <div class="bg-slate-950 p-8 rounded-[2rem] flex justify-between items-center border border-white/5">
+                        <span class="font-bold text-slate-300">블로그 원고 (20건)</span>
+                        <span class="font-black text-indigo-500">40만원</span>
                     </div>
                 </div>
-            </div>
-
-            <!-- Detailed FAQ (ALL CONTENT INCLUDED) -->
-            <div id="faq" class="max-w-4xl mx-auto space-y-6">
-                <h3 class="text-3xl md:text-5xl font-black mb-20 text-center tracking-widest">FAQ</h3>
-                <details class="group border border-slate-200 rounded-3xl bg-white overflow-hidden shadow-sm">
-                    <summary class="p-10 font-black text-lg flex justify-between items-center group-open:bg-indigo-600 group-open:text-white transition-all">
-                        왜 이 많은 걸 이 가격에 다 해드릴까요?
-                        <i class="fas fa-plus group-open:rotate-45 transition"></i>
-                    </summary>
-                    <div class="p-10 text-slate-600 border-t border-slate-100 leading-loose">
-                        홈페이지의 본질은 비즈니스입니다. 저희가 해 드리는 6개 중 1개라도 없으면 비즈니스 홈페이지가 아닌 장식품이라고 단언코 말씀드릴 수 있습니다. 이 6개는 기본 중 기본입니다.
-                    </div>
-                </details>
-                <details class="group border border-slate-200 rounded-3xl bg-white overflow-hidden shadow-sm">
-                    <summary class="p-10 font-black text-lg flex justify-between items-center group-open:bg-indigo-600 group-open:text-white transition-all">
-                        추가로 들어가는 비용이 있나요?
-                        <i class="fas fa-plus group-open:rotate-45 transition"></i>
-                    </summary>
-                    <div class="p-10 text-slate-600 border-t border-slate-100 leading-loose">
-                        카페24 호스팅(설치비 11,000원), 도메인 구매(약 16,500원), 지속 서버비(월 1,500원)가 발생합니다. 이후 방문자가 일 5,000명 이상으로 확장될 경우 서버 비용 추가(월 36,000원 예상)가 필요할 수 있습니다.
-                    </div>
-                </details>
-                <details class="group border border-slate-200 rounded-3xl bg-white overflow-hidden shadow-sm">
-                    <summary class="p-10 font-black text-lg flex justify-between items-center group-open:bg-indigo-600 group-open:text-white transition-all">
-                        수정 및 유지보수 정책은?
-                        <i class="fas fa-plus group-open:rotate-45 transition"></i>
-                    </summary>
-                    <div class="p-10 text-slate-600 border-t border-slate-100 leading-loose">
-                        디자인은 톤앤매너에 맞는 색상 및 유료 이미지/영상 선택이 가능합니다. 3개월간 납품 초기 상태 복구는 무료이며, 이후에는 1회당 5만원의 서비스 비용이 발생합니다.
-                    </div>
-                </details>
-                <details class="group border border-slate-200 rounded-3xl bg-white overflow-hidden shadow-sm">
-                    <summary class="p-10 font-black text-lg flex justify-between items-center group-open:bg-indigo-600 group-open:text-white transition-all">
-                        SEO 하면 무조건 상위 노출 되나요?
-                        <i class="fas fa-plus group-open:rotate-45 transition"></i>
-                    </summary>
-                    <div class="p-10 text-slate-600 border-t border-slate-100 leading-loose">
-                        상위 노출은 경쟁도/콘텐츠/운영에 따라 달라 보장할 수 없으나, 검색/색인/구조 세팅이라는 ‘출발선’을 완벽하게 만들어 드립니다.
-                    </div>
-                </details>
             </div>
         </div>
     </section>
 
-    <!-- Value Section (Tamble Philosophy) -->
-    <section class="section-padding bg-slate-900 text-white">
+
+    <!-- Philosophy -->
+    <section class="section-padding bg-slate-950 text-white">
         <div class="container mx-auto px-6 max-w-4xl text-center">
-            <h3 class="text-3xl md:text-5xl font-black mb-20 tracking-widest">탬블 홈페이지의 진정한 가치</h3>
+            <h3 class="text-3xl md:text-5xl font-black mb-24 tracking-tighter">진정한 가치의 이해</h3>
             <div class="grid grid-cols-1 gap-16 text-left">
-                <div>
-                    <h4 class="text-2xl font-black text-indigo-400 mb-6">1. SEO와 GEO 연습</h4>
-                    <p class="text-slate-400 leading-loose tracking-widest">
-                        SEO/GEO는 하루 아침에 되지 않습니다. 반드시 최적화된 홈페이지를 구축한 후 꾸준히 연습해야 합니다. 고등학생이 벼락치기로 의사가 될 수 없듯, 기본 세팅을 마치고 대비해야 합니다.
+                <div class="p-12 bg-slate-900/50 rounded-[3.5rem] border border-white/5">
+                    <h4 class="text-2xl font-black text-indigo-400 mb-6">1. SEO와 GEO 연습?</h4>
+                    <p class="text-slate-400 leading-loose font-light text-lg">
+                        SEO/GEO 시장은 하루 아침에 되는게 아니라 기본 세팅 마치고 꾸준히 연습하고 대비해야 합니다. 단, 네이버 블로그와 달리 개설한다고 끝이 아니라 반드시 SEO/GEO에 맞는 홈페이지를 구축한 후 시작해야 합니다.
                     </p>
                 </div>
-                <div>
-                    <h4 class="text-2xl font-black text-indigo-400 mb-6">2. 가격 저항의 돌파</h4>
-                    <p class="text-slate-400 leading-loose tracking-widest">
-                        저희는 예술 작품이 아닌 '비즈니스 엔진'을 만듭니다. 전환율이 높은 홈페이지가 무엇인지 누구보다 잘 알고 있습니다. 수백만원 고민하셨던 분들에게 최적의 기회를 드립니다.
+                <div class="p-12 bg-slate-900/50 rounded-[3.5rem] border border-white/5">
+                    <h4 class="text-2xl font-black text-indigo-400 mb-6">2. 가격 저항</h4>
+                    <p class="text-slate-400 leading-loose font-light text-lg">
+                        저희는 예술 작품을 만드는 회사가 아닙니다. 비즈니스 중심으로 운영되는 회사이며, 어떤 홈페이지가 DB 전환율이 높은지는 누구보다 잘 알고 있습니다. 홈페이지 개발의 본질은 비즈니스입니다.
                     </p>
                 </div>
-                <div>
+                <div class="p-12 bg-slate-900/50 rounded-[3.5rem] border border-white/5">
                     <h4 class="text-2xl font-black text-indigo-400 mb-6">3. 네이버와 동시에 방어</h4>
-                    <p class="text-slate-400 leading-loose tracking-widest">
-                        네이버의 크롤링 속도가 2배 빨라졌습니다. 네이버가 웹사이트를 인정하기 시작한 지금, 구글과 네이버를 동시에 공략할 수 있는 구조를 탬블이 제안합니다.
+                    <p class="text-slate-400 leading-loose font-light text-lg">
+                        네이버 팀네이버 컨퍼런스 이후 웹사이트 크롤링 속도가 2배 가까이 올라갔습니다. 네이버에서 웹사이트를 인정하기 시작했단 증거고, 탬블에서는 전용 원고를 통해 이를 지원합니다.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Final Message & Contact -->
-    <section class="section-padding container mx-auto px-6 max-w-4xl text-center">
-        <h3 class="text-3xl md:text-5xl font-black mb-12 tracking-widest">마지막으로 드리고 싶은 말씀</h3>
-        <div class="bg-white p-16 rounded-[4rem] shadow-3xl text-left border border-indigo-100 space-y-10 leading-loose tracking-widest">
-            <p>안녕하세요 탬블입니다. 저희 레퍼런스 퀄리티는 절대 수 백만원짜리에 뒤지지 않습니다. 현재 고객의 90%는 대행사이며, 변화하는 AI 시대에 맞춰 마케팅의 본질에 집중했습니다.</p>
-            <ul class="space-y-6 font-bold text-indigo-700">
-                <li>1. 누구나 SEO/GEO를 연습할 수 있는 홈페이지</li>
-                <li>2. 디자인이 뒤떨어지지 않는 홈페이지</li>
-                <li>3. 평생 유지 보수 비용을 받아먹지 않는 투명한 서비스</li>
-            </ul>
-            <p>이 홈페이지 하나로 최소 10년 이상 버틸 수 있도록 설계했습니다. 비즈니스의 격을 높일 준비가 되셨나요?</p>
-        </div>
 
-        <!-- Contact Form -->
-        <div id="contact" class="mt-32 max-w-2xl mx-auto bg-indigo-600 p-16 rounded-[4rem] shadow-2xl text-white">
-            <h3 class="text-3xl font-black mb-12 tracking-widest uppercase">상담 신청</h3>
-            <form class="space-y-8 text-left">
-                <div>
-                    <label class="block text-xs font-black text-indigo-200 tracking-[0.2em] mb-3 ml-2 uppercase">Name / Company</label>
-                    <input type="text" class="w-full px-8 py-5 bg-indigo-500 border-none rounded-3xl text-white placeholder-indigo-300 focus:outline-none focus:ring-4 focus:ring-white/20 font-bold" placeholder="성함 또는 업체명">
-                </div>
-                <div>
-                    <label class="block text-xs font-black text-indigo-200 tracking-[0.2em] mb-3 ml-2 uppercase">Contact Number</label>
-                    <input type="tel" class="w-full px-8 py-5 bg-indigo-500 border-none rounded-3xl text-white placeholder-indigo-300 focus:outline-none focus:ring-4 focus:ring-white/20 font-bold" placeholder="연락처">
-                </div>
-                <div>
-                    <label class="block text-xs font-black text-indigo-200 tracking-[0.2em] mb-3 ml-2 uppercase">Message</label>
-                    <textarea class="w-full px-8 py-5 bg-indigo-500 border-none rounded-3xl text-white placeholder-indigo-300 h-40 focus:outline-none focus:ring-4 focus:ring-white/20 font-bold resize-none" placeholder="궁금하신 점을 남겨주세요."></textarea>
-                </div>
-                <button type="submit" class="w-full bg-white text-indigo-600 py-6 rounded-[2rem] font-black text-xl hover:bg-indigo-50 transition shadow-2xl tracking-[0.3em]">상담 예약 완료</button>
-            </form>
+    <!-- Final Message (Verbatim) -->
+    <section class="section-padding container mx-auto px-6 max-w-5xl text-center">
+        <h3 class="text-3xl md:text-5xl font-black mb-16 tracking-tighter">마지막으로 드리고 싶은 말씀</h3>
+        <div class="bg-slate-900 p-12 md:p-16 rounded-[4rem] border border-indigo-500/20 text-left text-slate-300 font-light leading-loose space-y-12 shadow-3xl">
+            <p class="text-lg">안녕하세요 탬블입니다. 저희 레퍼런스 퀄리티를 보시면 알겠지만 절대 수 백만원짜리 홈페이지에 뒤지지 않는다고 자신있게 말씀 드릴 수 있습니다. 현재 저희 탬블 고객의 90%는 대행사입니다. 본 서비스는 수 많은 대행사들의 요청에 따라 만들어진 서비스입니다. AI시대가 다가오고 점점 네이버 로직이 변함에 따라 어떻게 앞으로 마케팅 해야 할지 고민하던 수 많은 대행사들의 요청으로 만들어진 서비스인만큼 저희는 3가지에 집중했습니다.</p>
+            <ul class="space-y-6 font-bold text-indigo-400 text-xl ml-4">
+                <li>1. 누구나 홈페이지를 운영하며 SEO/GEO를 연습 할 수 있도록 하자</li>
+                <li>2. 그렇다고 디자인이 너무 뒤떨어져서는 안된다.</li>
+                <li>3. 한번 개발해주고 평생 유지 보수 비용 받아 먹는 짓은 하지 말자.</li>
+            </ul>
+            <p class="text-lg">누구나 할 수 있고 동시에 디자인과 스스로 운영까지 3박자를 맞춘 서비스입니다. 홈페이지 관리나 콘텐츠 발행 도움이 필요하다면 얼마든 대행 할 수 있습니다. 하지만 최소한 이 서비스를 구매한 분들은 이 홈페이지 하나로 최소 10년 이상 버틸 수 있도록 설계했습니다. 앞으로도 이 부분에 대하여 꼭 인지하고</p>
         </div>
     </section>
+
+
+    <!-- Contact Form -->
+    <section id="contact" class="section-padding bg-slate-950">
+        <div class="container mx-auto px-6 max-w-2xl">
+            <div class="bg-indigo-600 p-12 md:p-16 rounded-[4rem] shadow-3xl shadow-indigo-900 text-white">
+                <h3 class="text-4xl font-black mb-12 text-center tracking-tighter">상담 신청</h3>
+                <form class="space-y-8 text-left">
+                    <div>
+                        <label class="block text-xs font-black text-indigo-200 uppercase tracking-widest mb-3 ml-2">Name / Company</label>
+                        <input type="text" class="w-full px-8 py-5 bg-indigo-500 border-none rounded-3xl text-white placeholder-indigo-300 focus:outline-none focus:ring-4 focus:ring-white/20 font-bold" placeholder="성함 또는 업체명">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-indigo-200 uppercase tracking-widest mb-3 ml-2">Contact Number</label>
+                        <input type="tel" class="w-full px-8 py-5 bg-indigo-500 border-none rounded-3xl text-white placeholder-indigo-300 focus:outline-none focus:ring-4 focus:ring-white/20 font-bold" placeholder="연락처">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-indigo-200 uppercase tracking-widest mb-3 ml-2">Message</label>
+                        <textarea class="w-full px-8 py-5 bg-indigo-500 border-none rounded-3xl text-white placeholder-indigo-300 h-40 focus:outline-none focus:ring-4 focus:ring-white/20 font-bold resize-none" placeholder="문의 내용을 남겨주세요."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-white text-indigo-600 py-6 rounded-3xl font-black text-xl hover:bg-indigo-50 transition shadow-2xl tracking-tighter">상담 예약 신청</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
 
     <!-- Footer -->
-    <footer class="bg-slate-950 text-white py-24 text-center">
-        <div class="text-3xl font-black text-indigo-400 mb-8 tracking-[0.4em]">TAMBLE</div>
+    <footer class="bg-slate-950 text-white py-20 text-center border-t border-white/5">
+        <div class="text-3xl font-black text-indigo-500 mb-8 tracking-tighter">TAMBLE</div>
         <p class="text-slate-500 text-sm leading-loose tracking-widest max-w-lg mx-auto">
             © 2024 TAMBLE. All rights reserved.<br>
             비즈니스 자산으로서의 홈페이지 제작, 탬블.
         </p>
     </footer>
 
-    <!-- Floating Buttons PC -->
-    <div class="floating-btn-pc space-y-5">
-        <a href="tel:01000000000" class="flex items-center justify-center w-20 h-20 bg-indigo-600 text-white rounded-full shadow-2xl hover:scale-110 transition duration-500">
-            <i class="fas fa-phone-alt text-2xl"></i>
+
+    <!-- Floating Buttons -->
+    <div class="floating-btn-pc space-y-4">
+        <a href="tel:01000000000" class="flex items-center justify-center w-16 h-16 bg-indigo-600 text-white rounded-full shadow-2xl hover:scale-110 transition duration-500">
+            <i class="fas fa-phone-alt text-xl"></i>
         </a>
-        <a href="#" class="flex items-center justify-center w-20 h-20 bg-yellow-400 text-slate-900 rounded-full shadow-2xl hover:scale-110 transition duration-500">
-            <i class="fas fa-comment text-2xl"></i>
+        <a href="#" class="flex items-center justify-center w-16 h-16 bg-yellow-500 text-slate-900 rounded-full shadow-2xl hover:scale-110 transition duration-500 border-2 border-white/10">
+            <i class="fas fa-comment text-xl"></i>
         </a>
     </div>
 
-    <!-- Floating Buttons Mobile -->
+
     <div class="floating-btn-mo">
-        <a href="tel:01000000000" class="flex-1 bg-indigo-600 text-white py-6 flex items-center justify-center font-black tracking-widest">
+        <a href="tel:01000000000" class="flex-1 bg-indigo-600 text-white py-6 flex items-center justify-center font-black tracking-widest text-xs">
             <i class="fas fa-phone-alt mr-3"></i> 전화하기
         </a>
-        <a href="#" class="flex-1 bg-yellow-400 text-slate-900 py-6 flex items-center justify-center font-black tracking-widest">
+        <a href="#" class="flex-1 bg-yellow-500 text-slate-900 py-6 flex items-center justify-center font-black tracking-widest text-xs">
             <i class="fas fa-comment mr-3"></i> 카톡문의
         </a>
     </div>
 
+
 </body>
 </html>
+
+
+
